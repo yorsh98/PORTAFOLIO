@@ -205,6 +205,8 @@ export const site = {
     text: 'Diplomado en Inteligencia Artificial aplicada a negocios, Transformación Digital con IA y Automatización, y formación complementaria en datos, Machine Learning y desarrollo asistido por IA. Selecciona un curso para ver su certificado.',
     ongoing: [{ title: 'Diplomado en Ethical Hacking / Pentesting', org: 'INACAP' }],
     items: [
+      { title: 'AI Fluency: Framework and Foundations', org: 'Claude Academy', kind: 'Destacado', image: '/images/profile/claude-ai-fluency-framework-foundations.webp', verify: 'https://academy.claude.com/verify/b6c4adf4902012079e823c1ffd41abaa' },
+      { title: 'Claude Code in Action', org: 'Claude Academy', kind: 'Destacado', image: '/images/profile/claude-code-in-action.webp', verify: 'https://academy.claude.com/verify/186e545c7f4a0d69d59d8337f9fca1fd' },
       { title: 'Claude Code 101', org: 'Claude Academy', kind: 'Destacado', image: '/images/profile/claude-code-101.webp', verify: 'https://academy.claude.com/verify/93acc051fa6fd30931a68ea8313b9e93' },
       { title: 'Claude Platform 101', org: 'Claude Academy', kind: 'Destacado', image: '/images/profile/claude-platform-101.webp', verify: 'https://academy.claude.com/verify/ca4776b64581e1b0547961e4490a11b2' },
       { title: 'Diplomado Inteligencia Artificial aplicada a negocios', org: 'INACAP', kind: 'Destacado', image: '/images/profile/Captura desde 2026-07-28 21-51-24.webp' },
