@@ -125,7 +125,7 @@ export const site = {
 
   works: {
     center: "OBRAS '26",
-    hint: 'Baja o arrastra para ver los 8 proyectos',
+    hint: 'Baja o arrastra para ver los 9 proyectos',
     items: [
       { title: 'Plataforma IA JusticIA', image: '/images/echo/plataforma-ia-chat.webp', href: caseUrl('plataforma-ia-unificada') },
       { title: '4toTOP', image: '/images/echo/4totop-v2.webp', href: caseUrl('4totop') },
@@ -133,9 +133,17 @@ export const site = {
       { title: 'Anonimizador', image: '/images/echo/anonimizador.webp', href: caseUrl('anonimizador') },
       { title: 'CRM WhatsApp', image: '/images/echo/crm-whatsapp.webp', href: caseUrl('crm-whatsapp') },
       { title: 'Legal Chile Gemma', image: '/videos/legal-chile-gemma.webp', href: caseUrl('legal-chile-gemma') },
+      { title: 'Videos para testigos', image: '/images/echo/videos-testigos.webp', href: caseUrl('videos-testigos') },
       { title: 'ProviEmplea 2026', image: '/images/echo/proviemplea.webp', href: caseUrl('proviemplea') },
       { title: 'VentasFix', image: '/images/echo/ventasfix.webp', href: caseUrl('ventasfix') }
     ] satisfies WorkItem[]
+  },
+
+  studio: {
+    title: 'Un guion, cinco estilos',
+    text: 'Videos oficiales del tribunal que explican a cada testigo sus derechos y deberes, en sala y por Zoom. Validé los guiones y dirigí toda la producción con código, Blender y modelos de IA. La escena no se detiene: solo cambia el estilo. Elige uno para quedarte en él.',
+    cta: 'Ver cómo se hicieron',
+    href: caseUrl('videos-testigos')
   },
 
   stack: {
@@ -230,6 +238,7 @@ export const site = {
       { title: 'RAG y chatbots documentales', text: 'Asistentes que responden con tus documentos, con búsqueda vectorial, modelos locales y citas a las fuentes.', deliverables: 'Ingesta, pgvector, chatbot, voz opcional', cta: 'Consultar' },
       { title: 'Sistemas web a medida', text: 'Aplicaciones internas con Laravel, Livewire, React o Vue, con permisos, archivos y reportes.', deliverables: 'Backend, panel, permisos, exportes', cta: 'Consultar' },
       { title: 'Automatización de procesos', text: 'Flujos que reemplazan tareas manuales, integran canales como WhatsApp o correo y escalan a una persona cuando hace falta.', deliverables: 'Flujos, integraciones, alertas', cta: 'Consultar' },
+      { title: 'Videos explicativos con IA y código', text: 'Guiones, animación 2D y 3D, presentadores con IA y videoguías de sistemas, con subtítulos y un estilo a la medida de cada público.', deliverables: 'Guion, animación, voz, subtítulos', cta: 'Consultar' },
       { title: 'Infraestructura de IA mixta', text: 'Servidores locales con GPU combinados con modelos en la nube, mediante servicios desacoplados listos para crecer.', deliverables: 'Docker Compose, CUDA, llama.cpp / vLLM, APIs', cta: 'Consultar' }
     ]
   },

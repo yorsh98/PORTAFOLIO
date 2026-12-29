@@ -341,7 +341,7 @@ const nav = $('#nav'), themed = $$('[data-nav-theme]');
 const legacy: Record<string, string> = { inicio: 'home', perfil: 'about', presentacion: 'intro', proyectos: 'projects', tecnologias: 'stack', 'ia-local': 'ai' };
 function targets(): Record<string, number> {
   const h = $('#home'), out: Record<string, number> = { home: pageTop(h), intro: pageTop(h) + (h.offsetHeight - innerHeight) * .87 };
-  for (const id of ['projects', 'works', 'services', 'stack', 'ai', 'experience', 'credentials', 'about', 'contact']) out[id] = pageTop($('#' + id));
+  for (const id of ['projects', 'works', 'studio', 'services', 'stack', 'ai', 'experience', 'credentials', 'about', 'contact']) out[id] = pageTop($('#' + id));
   return out;
 }
 let TG = targets();
@@ -360,7 +360,7 @@ function updateNav() {
   navLinks.forEach(a => { const on = a.dataset.go === act; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
 }
 // Secciones sin enlace propio en el menú iluminan el de su grupo
-const navKeyOf: Record<string, string> = { intro: 'home', works: 'projects', ai: 'stack', about: 'credentials', contact: 'credentials' };
+const navKeyOf: Record<string, string> = { intro: 'home', works: 'projects', studio: 'projects', ai: 'stack', about: 'credentials', contact: 'credentials' };
 document.addEventListener('click', e => {
   const a = (e.target as Element).closest<HTMLElement>('[data-go]'); if (!a) return; e.preventDefault();
   TG = targets(); const key = a.dataset.go!;

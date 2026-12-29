@@ -4,7 +4,7 @@ type Project = {
   slug: string;
   title: string;
   category: string;
-  kind: 'web' | 'model';
+  kind: 'web' | 'model' | 'video';
   description: string;
   objective: string;
   solution: string;
@@ -211,6 +211,27 @@ export const projects: Project[] = [
     technologies: ['Python', 'Gemma', 'LoRA', 'QLoRA', 'Transformers', 'PEFT', 'TRL', 'BitsAndBytes']
   },
   {
+    slug: 'videos-testigos',
+    clip: 'Fragmento de "Derechos como testigo": el mismo guion en ocho estilos sincronizados.',
+    title: 'Videos para testigos',
+    category: 'Producción audiovisual con IA y código',
+    kind: 'video',
+    description: 'Serie oficial del tribunal que explica a cada testigo, en lenguaje simple, cuáles son sus derechos, sus obligaciones y qué ocurre durante la audiencia. También se muestra por Zoom a quienes declaran a distancia.',
+    objective: 'Que toda persona que llega a declarar, en sala o por Zoom, entienda sus derechos y deberes antes de entrar.',
+    solution: 'Tres videos breves con guiones validados según la normativa que se informa a quienes concurren al tribunal. A partir del mismo guion y la misma voz probé ocho estilos visuales, sincronizados escena por escena, para comparar cuál explica mejor cada idea.',
+    architecture: 'Primero valido el guion y creo la versión con presentadores en HeyGen: su voz marca los tiempos de todas las demás. Después dirijo a un asistente de código con IA, apoyado en la skill BRAG, para resolver las mismas escenas con cada técnica: 2D con código, un motor 3D en Python, el conector de Blender o tomas generadas con Wan 2.2. Al final se agregan letreros y subtítulos exactos, y se comprueba que la voz no se desfase.',
+    infrastructure: 'Producción local en Linux con una GPU NVIDIA. Wan 2.2 corre cuantizado en ComfyUI y RIFE suaviza el movimiento; Blender y el motor propio trabajan sin ventana y retoman desde el último cuadro. HyperFrames compone los textos y FFmpeg une el resultado.',
+    publicationNote: 'Material oficial del tribunal, de autoría propia y publicado con autorización. Las personas que presentan son avatares de IA creados en HeyGen. Aquí se muestran fragmentos sin audio; no contienen datos de causas ni de testigos reales.',
+    technologies: ['HeyGen', 'Wan 2.2', 'ComfyUI', 'RIFE', 'Blender', 'ModernGL', 'BRAG', 'HyperFrames', 'FFmpeg'],
+    gallery: [
+      { src: '/images/projects/testigos/01-durante-la-audiencia.webp', caption: 'Durante la audiencia: qué hacer si escuchas “¡Objeción!”' },
+      { src: '/images/projects/testigos/02-obligaciones.webp', caption: 'Obligaciones como testigo: explicar los hechos en detalle' },
+      { src: '/images/projects/testigos/03-derechos-resumen.webp', caption: 'Derechos como testigo: resumen de los cinco derechos' },
+      { src: '/images/projects/testigos/04-evita-gestos.webp', caption: 'Durante la audiencia: responder en voz alta, sin gestos' },
+      { src: '/images/projects/testigos/05-arcade-final.webp', caption: 'Versión arcade: cada derecho es un nivel completado' }
+    ]
+  },
+  {
     slug: 'proviemplea',
     clip: 'Recorrido por ProviEmplea: portada, vitrina de talentos, CV protegido, contacto intermediado y panel de administración.',
     title: 'ProviEmplea 2026',
@@ -279,12 +300,14 @@ export const projects: Project[] = [
   }
 ];
 
-/* Capas de la arquitectura, en el orden en que las recorre una solicitud. */
+/* Capas de la arquitectura, en el orden en que las recorre una solicitud (o una escena, en los proyectos de video). */
 const layerOf: [string, string[]][] = [
+  ['Imagen y 3D', ['Blender', 'ModernGL']],
   ['Interfaz', ['React', 'Vue 3', 'TypeScript', 'Inertia', 'Livewire', 'Volt', 'Tailwind CSS', 'Bootstrap', 'DataTables', 'TanStack Query', 'Zustand']],
   ['Aplicación y servicios', ['Laravel', 'PHP', 'FastAPI', 'Python', 'Celery', 'Sanctum', 'Swagger/OpenAPI', 'WhatsApp Cloud API']],
-  ['Modelos e IA', ['LangChain', 'LangGraph', 'Ollama', 'Gemma', 'Gemma 4', 'NER', 'STT', 'Faster-Whisper', 'IA en la nube']],
+  ['Modelos e IA', ['LangChain', 'LangGraph', 'Ollama', 'Gemma', 'Gemma 4', 'NER', 'STT', 'Faster-Whisper', 'IA en la nube', 'HeyGen', 'Wan 2.2', 'ComfyUI', 'RIFE']],
   ['Entrenamiento', ['LoRA', 'QLoRA', 'Transformers', 'PEFT', 'TRL', 'BitsAndBytes']],
+  ['Montaje', ['BRAG', 'HyperFrames', 'FFmpeg']],
   ['Datos', ['PostgreSQL', 'pgvector', 'MySQL', 'Redis', 'SQLAlchemy']],
   ['Entorno y pruebas', ['Docker', 'Vite', 'Pest']]
 ];

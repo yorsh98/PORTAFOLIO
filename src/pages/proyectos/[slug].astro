@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import StylePlayer from '../../components/StylePlayer.astro';
+import { videoStyles } from '../../data/testigos';
 import { layersOf, projects } from '../../data/projects';
 
 export function getStaticPaths() {
@@ -18,6 +20,7 @@ const versions = [
 const hasGallery = versions.some((v) => v.gallery.length > 0);
 const index = projects.findIndex((p) => p.slug === project.slug);
 const next = projects[(index + 1) % projects.length];
+const isVideo = project.kind === 'video';
 const layers = layersOf(project.technologies);
 ---
 <BaseLayout title={`${project.title} | Jorge Troncoso`} description={project.description}>
@@ -36,7 +39,7 @@ const layers = layersOf(project.technologies);
         </div>
       )}
       <div id="caseVersions">
-        <figure class="case-shot" data-version="current">
+        {isVideo ? <div class="case-styles"><StylePlayer styles={videoStyles} /></div> : <figure class="case-shot" data-version="current">
           <div class="case-clip">
             <video id="caseClip" src={`/videos/${project.slug}.mp4`} poster={`/videos/${project.slug}.webp`} width="1600" height="900" aria-label={project.clip} muted loop playsinline preload="none"></video>
           </div>
@@ -44,7 +47,7 @@ const layers = layersOf(project.technologies);
             <span>{project.kind === 'model' ? 'Esquema animado del proyecto' : 'Recorrido animado con capturas del sistema'}</span>
             <button type="button" class="clip-btn" id="clipBtn" hidden>Reproducir</button>
           </figcaption>
-        </figure>
+        </figure>}
         {versions.slice(1).map((v) => v.image && (
           <figure class="case-shot" data-version={v.id} hidden>
             <button type="button" data-shot={v.image.src} data-alt={v.image.alt} aria-label={`Ampliar imagen de ${project.title}`}>
@@ -64,9 +67,9 @@ const layers = layersOf(project.technologies);
 
       <div class="case-arch">
         <div class="case-arch-text" data-reveal>
-          <h2 class="case-h2">Arquitectura</h2>
+          <h2 class="case-h2">{isVideo ? 'Proceso' : 'Arquitectura'}</h2>
           <p>{project.architecture}</p>
-          <h3>Infraestructura</h3>
+          <h3>{isVideo ? 'Herramientas' : 'Infraestructura'}</h3>
           <p>{project.infrastructure}</p>
         </div>
         <ol class="case-layers" data-reveal aria-label="Tecnologías por capa">
@@ -117,14 +120,16 @@ const layers = layersOf(project.technologies);
 
   <script>
     /* ---------- Clip: corre solo mientras está en pantalla; el botón manda sobre la reproducción automática ---------- */
-    const clip = document.querySelector<HTMLVideoElement>('#caseClip')!, clipBtn = document.querySelector<HTMLButtonElement>('#clipBtn')!;
-    let wantsClip = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const playClip = () => { clip.play().catch(() => { /* el navegador bloqueó la reproducción automática: queda el póster y el botón */ }); };
-    const clipLabel = () => { clipBtn.textContent = clip.paused ? 'Reproducir' : 'Pausar'; clipBtn.setAttribute('aria-label', `${clip.paused ? 'Reproducir' : 'Pausar'} el recorrido animado`); };
-    clip.addEventListener('play', clipLabel); clip.addEventListener('pause', clipLabel);
-    clipBtn.addEventListener('click', () => { wantsClip = clip.paused; if (wantsClip) playClip(); else clip.pause(); });
-    clipLabel(); clipBtn.hidden = false;
-    new IntersectionObserver(([e]) => { if (e.isIntersecting && wantsClip) playClip(); else clip.pause(); }, { threshold: .25 }).observe(clip);
+    const clip = document.querySelector<HTMLVideoElement>('#caseClip'), clipBtn = document.querySelector<HTMLButtonElement>('#clipBtn');
+    if (clip && clipBtn) { // los proyectos de video usan StylePlayer
+      let wantsClip = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const playClip = () => { clip.play().catch(() => { /* el navegador bloqueó la reproducción automática: queda el póster y el botón */ }); };
+      const clipLabel = () => { clipBtn.textContent = clip.paused ? 'Reproducir' : 'Pausar'; clipBtn.setAttribute('aria-label', `${clip.paused ? 'Reproducir' : 'Pausar'} el recorrido animado`); };
+      clip.addEventListener('play', clipLabel); clip.addEventListener('pause', clipLabel);
+      clipBtn.addEventListener('click', () => { wantsClip = clip.paused; if (wantsClip) playClip(); else clip.pause(); });
+      clipLabel(); clipBtn.hidden = false;
+      new IntersectionObserver(([e]) => { if (e.isIntersecting && wantsClip) playClip(); else clip.pause(); }, { threshold: .25 }).observe(clip);
+    }
 
     const dlg = document.querySelector<HTMLDialogElement>('#shotDialog')!;
     const img = dlg.querySelector('img')!, cap = dlg.querySelector('figcaption')!;

@@ -238,6 +238,14 @@ body.ready .node{opacity:1}
 .lb-nav button{padding:11px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.3);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .lb-nav button:hover{background:rgba(255,255,255,.14)}
 
+/* ---------- Video: un guion, varios estilos ---------- */
+.studio{background:var(--night);padding:16vh 6vw 14vh}
+.studio>*{max-width:min(1240px,118vh);margin-inline:auto} /* video y miniaturas caben juntos en pantalla */
+.studio header{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(28px,5vw,80px);align-items:end;margin-bottom:6vh}
+.studio-title{font-weight:800;font-size:clamp(42px,6.6vw,110px);line-height:.94;letter-spacing:-.055em;text-wrap:balance}
+.studio .sec-text{margin-top:0}
+.studio-link{display:inline-block;margin-top:18px;padding-bottom:3px;border-bottom:1px solid currentColor;font-size:16px;font-weight:700}
+
 /* ---------- Servicios ---------- */
 .services{background:var(--paper);color:var(--ink);padding:16vh 6vw 0;overflow-x:clip} /* clip (no hidden): recorta la entrada lateral sin romper el sticky */
 .sv-hold{position:sticky;top:var(--sv-top,0px);padding-bottom:12vh}
@@ -292,6 +300,7 @@ body.ready .node{opacity:1}
 .case-shot button:hover img{transform:scale(1.015)}
 .case-clip{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(0,0,0,.55)}
 .case-clip video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.case-styles{margin-top:5vh;--sp-fg:var(--ink);--sp-soft:#55575d;--sp-bg:#fff}
 .clip-cap{margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:12px;color:#55575d}
 .case-shot .clip-btn{flex:none;width:auto;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--ink);color:var(--ink);box-shadow:none;transition:background .3s,color .3s}
 .case-shot .clip-btn:hover,.case-shot .clip-btn:focus-visible{background:var(--ink);color:#fff}
@@ -492,6 +501,8 @@ body.ready .node{opacity:1}
   .acc-head{padding:16px 20px}
   .acc-body .in{padding:4px 20px 22px}
   .acc-body .row{flex-direction:column;align-items:flex-start}
+  .studio{padding:12vh 6vw 10vh}
+  .studio header{grid-template-columns:1fr;margin-bottom:5vh}
   .case-hero{padding:14vh 6vw 8vh}
   .case-story,.case-arch,.case-scope{grid-template-columns:1fr}
   .case-arch,.case-gallery{margin-top:12vh}

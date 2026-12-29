@@ -123,6 +123,7 @@ src/
 
 public/images/             Capturas en WebP (proyectos, certificados, portadas)
 public/videos/             Clips de cada proyecto: {slug}.mp4, {slug}-sm.mp4 (portada) y póster
+public/videos/testigos/    El mismo tramo de video en ocho estilos (scripts/clips/testigos.sh)
 scripts/clips/             Guiones y generador de los clips
 portfolio-echo-kit/        Kit original de referencia (brief, scrum y demo vanilla)
 .claude/skills/            Skill que guía la edición del contenido
