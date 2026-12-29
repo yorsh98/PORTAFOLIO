@@ -1,0 +1,91 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1600px;height:900px;overflow:hidden;background:#06070c;font-family:Manrope,Inter,"Noto Sans",system-ui,sans-serif;color:#fff}
+#stage{position:absolute;inset:0;overflow:hidden}
+.layer{position:absolute;left:0;top:0;transform-origin:0 0;overflow:hidden}
+.layer img{display:block;width:100%;height:100%}
+.box{position:absolute;overflow:hidden}
+#cur{position:absolute;left:0;top:0;width:46px;height:46px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+#rip{position:absolute;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;border:4px solid #f5a524;opacity:0}
+</style>
+<div id="stage"></div>
+<script src="scenes.js"></script>
+<script src="gemma.js"></script>
+<script>
+const W = 1600, H = 900, FADE = .4;
+const stage = document.getElementById('stage');
+const cl = (v) => Math.min(1, Math.max(0, v));
+const io = (t) => (t < .5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2);
+const div = (cls, css, parent) => { const d = document.createElement('div'); d.className = cls; Object.assign(d.style, css); parent.append(d); return d; };
+const pct = (v) => v * 100 + '%';
+
+// Interpola entre claves [t, ...valores]
+function at(keys, t) {
+  if (t <= keys[0][0]) return keys[0].slice(1);
+  for (let i = 1; i < keys.length; i++) if (t <= keys[i][0]) {
+    const a = keys[i - 1], b = keys[i], k = io(cl((t - a[0]) / (b[0] - a[0] || 1)));
+    return a.slice(1).map((v, j) => v + (b[j + 1] - v) * k);
+  }
+  return keys.at(-1).slice(1);
+}
+
+async function captureScene(scene) {
+  let start = 0;
+  const cam = [], cur = [], clicks = [];
+  const shots = [];
+  for (const s of scene.shots) {
+    const el = div('layer', {}, stage), img = new Image();
+    img.src = 'file://' + s.img.split('/').map(encodeURIComponent).join('/');
+    await img.decode();
+    const h = W * img.naturalHeight / img.naturalWidth;
+    el.style.width = W + 'px'; el.style.height = h + 'px'; el.append(img);
+    const rect = ([x, y, w, ht]) => ({ left: pct(x), top: pct(y), width: pct(w), height: pct(ht) });
+    for (const c of s.cover || []) div('box', { ...rect(c), background: c[4] }, el);
+    for (const p of s.patch || []) { // tapa una zona copiando la vecina (dx, dy)
+      const b = div('box', rect(p), el), i = new Image(); i.src = img.src; await i.decode();
+      Object.assign(i.style, { position: 'absolute', width: W + 'px', height: h + 'px', maxWidth: 'none', left: -(p[0] + p[4]) * W + 'px', top: -(p[1] + p[5]) * h + 'px' });
+      b.append(i);
+    }
+    let rev = null;
+    if (s.reveal) { const r = s.reveal; rev = { r, el: div('box', { ...rect(r.box), background: `linear-gradient(transparent, ${r.color} 26px)` }, el) }; }
+    for (const [t, ...v] of s.cam || []) cam.push([start + t, ...v]);
+    for (const [t, x, y, click] of s.cur || []) { cur.push([start + t, x, y]); if (click) clicks.push(start + t); }
+    shots.push({ el, h, start, end: start + s.d, rev, fade: s.fade ?? FADE });
+    start += s.d;
+  }
+  const total = start;
+  cam.push([total, ...cam[0].slice(1)]); if (cur.length) cur.push([total, ...cur[0].slice(1)]);
+  const cursor = cur.length ? div('', {}, stage) : null, rip = div('', {}, stage); rip.id = 'rip';
+  if (cursor) { cursor.id = 'cur'; cursor.innerHTML = '<svg viewBox="0 0 24 24" width="46" height="46"><path d="M4 2l15 12.2-6.7.7 3.8 7-3 1.6-3.7-7.1L4 21z" fill="#111" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>'; }
+  return { total, seek(t) {
+    let [cx, cy, w] = at(cam, t);
+    const h0 = shots[0].h; w = Math.min(w, 1, (W / H) / (W / h0));
+    const s = 1 / w, vw = w, vh = H / s / h0;
+    const x0 = Math.min(1 - vw, Math.max(0, cx - vw / 2)), y0 = Math.min(1 - vh, Math.max(0, cy - vh / 2));
+    shots.forEach((q, i) => {
+      // Cada captura entra en fundido sobre la anterior; al final vuelve la primera para cerrar el bucle
+      let o = i === 0 ? 1 : cl((t - q.start) / q.fade), z = i;
+      if (i === 0 && t > total - FADE) { o = cl((t - (total - FADE)) / FADE); z = 99; }
+      const next = shots[i + 1];
+      if (z !== 99 && next && t > next.start + next.fade) o = 0;
+      q.el.style.opacity = o; q.el.style.zIndex = z; q.el.style.visibility = o ? 'visible' : 'hidden';
+      q.el.style.transform = `translate(${-x0 * W * s}px,${-y0 * h0 * s}px) scale(${s})`;
+      if (q.rev) { const { r, el } = q.rev, p = cl((t - q.start - r.from) / r.d); el.style.top = pct(r.box[1] + r.box[3] * p); el.style.height = pct(r.box[3] * (1 - p)); }
+    });
+    if (cursor) {
+      const [x, y] = at(cur, t), px = (x - x0) * W * s, py = (y - y0) * h0 * s;
+      const near = clicks.map((c) => t - c).find((d) => d > -.12 && d < .45) ?? 9;
+      cursor.style.zIndex = 200; cursor.style.transform = `translate(${px - 7}px,${py - 3}px) scale(${Math.abs(near) < .12 ? .86 : 1})`;
+      rip.style.cssText = `z-index:199;left:${px}px;top:${py}px;opacity:${near >= 0 && near < .45 ? 1 - near / .45 : 0};transform:scale(${.3 + cl(near / .45)})`;
+    }
+  } };
+}
+window.load = async (name) => {
+  await document.fonts.ready;
+  const sc = name === 'legal-chile-gemma' ? gemmaScene(stage, { cl, io, div }) : await captureScene(SCENES[name]);
+  window.seek = (t) => new Promise((r) => { sc.seek(t); requestAnimationFrame(() => r(true)); });
+  return sc.total;
+};
+</script>

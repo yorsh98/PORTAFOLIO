@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { projects } from '../../data/projects';
+import { layersOf, projects } from '../../data/projects';
 
 export function getStaticPaths() {
   return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
@@ -18,19 +18,15 @@ const versions = [
 const hasGallery = versions.some((v) => v.gallery.length > 0);
 const index = projects.findIndex((p) => p.slug === project.slug);
 const next = projects[(index + 1) % projects.length];
-const blocks = [
-  ['Objetivo', project.objective], ['Solución', project.solution],
-  ['Arquitectura', project.architecture], ['Infraestructura', project.infrastructure]
-] as const;
+const layers = layersOf(project.technologies);
 ---
 <BaseLayout title={`${project.title} | Jorge Troncoso`} description={project.description}>
   <main id="contenido" class="case">
     <section class="case-hero" data-nav-theme="light">
       <a class="case-back mono" href="/#projects">← Volver a proyectos</a>
-      <p class="case-cat mono">{String(index + 1).padStart(2, '0')} · {project.category}</p>
+      <p class="case-cat mono">{project.category}</p>
       <h1 class="case-title">{project.title}</h1>
       <p class="case-lead">{project.description}</p>
-      <ul class="case-tags">{project.technologies.map((t) => <li>{t}</li>)}</ul>
       {prev && (
         <div class="case-versions" data-versions>
           <p class="case-vlabel mono"><span data-version="current">Versión actual</span><span data-version="previous" hidden>{prev.label} · {prev.note}</span></p>
@@ -40,10 +36,19 @@ const blocks = [
         </div>
       )}
       <div id="caseVersions">
-        {versions.map((v) => v.image && (
-          <figure class="case-shot" data-version={v.id} hidden={v.id !== 'current'}>
+        <figure class="case-shot" data-version="current">
+          <div class="case-clip">
+            <video id="caseClip" src={`/videos/${project.slug}.mp4`} poster={`/videos/${project.slug}.webp`} width="1600" height="900" aria-label={project.clip} muted loop playsinline preload="none"></video>
+          </div>
+          <figcaption class="clip-cap mono">
+            <span>{project.kind === 'model' ? 'Esquema animado del proyecto' : 'Recorrido animado con capturas del sistema'}</span>
+            <button type="button" class="clip-btn" id="clipBtn" hidden>Reproducir</button>
+          </figcaption>
+        </figure>
+        {versions.slice(1).map((v) => v.image && (
+          <figure class="case-shot" data-version={v.id} hidden>
             <button type="button" data-shot={v.image.src} data-alt={v.image.alt} aria-label={`Ampliar imagen de ${project.title}`}>
-              <img src={v.image.src} alt={v.image.alt} width="1600" height="900" decoding="async" loading={v.id === 'current' ? 'eager' : 'lazy'} />
+              <img src={v.image.src} alt={v.image.alt} width="1600" height="900" decoding="async" loading="lazy" />
             </button>
           </figure>
         ))}
@@ -52,25 +57,31 @@ const blocks = [
 
     <section class="case-body" data-nav-theme="dark">
       <div class="sec-line"></div>
-      <div class="case-grid">
-        {blocks.map(([k, v], i) => (
-          <article data-reveal style={`--delay:${(i % 2) * 90}ms`}>
-            <span class="mono">{String(i + 1).padStart(2, '0')}</span>
-            <h2>{k}</h2>
-            <p>{v}</p>
-          </article>
-        ))}
-        <article class="case-note" data-reveal>
-          <span class="mono">05</span>
-          <h2>Alcance de publicación</h2>
-          <p>{project.publicationNote}</p>
-        </article>
+      <div class="case-story">
+        <div data-reveal><h2>Objetivo</h2><p class="case-goal">{project.objective}</p></div>
+        <div data-reveal style="--delay:90ms"><h2>Solución</h2><p>{project.solution}</p></div>
+      </div>
+
+      <div class="case-arch">
+        <div class="case-arch-text" data-reveal>
+          <h2 class="case-h2">Arquitectura</h2>
+          <p>{project.architecture}</p>
+          <h3>Infraestructura</h3>
+          <p>{project.infrastructure}</p>
+        </div>
+        <ol class="case-layers" data-reveal aria-label="Tecnologías por capa">
+          {layers.map((l, i) => (
+            <li style={`--i:${i}`}>
+              <h3>{l.name}</h3>
+              <ul>{l.items.map((t) => <li>{t}</li>)}</ul>
+            </li>
+          ))}
+        </ol>
       </div>
 
       {hasGallery && (
         <div class="case-gallery">
-          <p class="eyebrow-s mono" data-reveal>INTERFAZ DEL SISTEMA{prev && <><span data-version="current"> · VERSIÓN ACTUAL</span><span data-version="previous" hidden> · {prev.label}</span></>}</p>
-          <h2 class="big-title" data-reveal>GALERÍA</h2>
+          <h2 class="case-h2" data-reveal>Galería{prev && <small class="mono"><span data-version="current">Versión actual</span><span data-version="previous" hidden>{prev.label}</span></small>}</h2>
           {versions.map((v) => (
             <ul data-version={v.id} hidden={v.id !== 'current'}>
               {v.gallery.map(({ src, caption }, i) => (
@@ -86,8 +97,13 @@ const blocks = [
         </div>
       )}
 
+      <div class="case-scope" data-reveal>
+        <h2>Alcance de publicación</h2>
+        <p>{project.publicationNote}</p>
+      </div>
+
       <a class="case-next" href={`/proyectos/${next.slug}`} data-reveal>
-        <small class="mono">SIGUIENTE PROYECTO</small>
+        <small class="mono">Siguiente proyecto</small>
         <span>{next.title} ↗</span>
       </a>
     </section>
@@ -100,6 +116,16 @@ const blocks = [
   </main>
 
   <script>
+    /* ---------- Clip: corre solo mientras está en pantalla; el botón manda sobre la reproducción automática ---------- */
+    const clip = document.querySelector<HTMLVideoElement>('#caseClip')!, clipBtn = document.querySelector<HTMLButtonElement>('#clipBtn')!;
+    let wantsClip = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const playClip = () => { clip.play().catch(() => { /* el navegador bloqueó la reproducción automática: queda el póster y el botón */ }); };
+    const clipLabel = () => { clipBtn.textContent = clip.paused ? 'Reproducir' : 'Pausar'; clipBtn.setAttribute('aria-label', `${clip.paused ? 'Reproducir' : 'Pausar'} el recorrido animado`); };
+    clip.addEventListener('play', clipLabel); clip.addEventListener('pause', clipLabel);
+    clipBtn.addEventListener('click', () => { wantsClip = clip.paused; if (wantsClip) playClip(); else clip.pause(); });
+    clipLabel(); clipBtn.hidden = false;
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && wantsClip) playClip(); else clip.pause(); }, { threshold: .25 }).observe(clip);
+
     const dlg = document.querySelector<HTMLDialogElement>('#shotDialog')!;
     const img = dlg.querySelector('img')!, cap = dlg.querySelector('figcaption')!;
     // La vista ampliada recorre solo las capturas de la versión visible

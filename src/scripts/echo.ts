@@ -286,6 +286,22 @@ const worksScrollTo = (i: number) => { const el = M.wk.el, span = el.offsetHeigh
   b.addEventListener('click', open);
   b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
 });
+/* Clip de la tarjeta del frente: un solo <video> que se muda de tarjeta y se reproduce una vez */
+const wVid = document.createElement('video');
+wVid.muted = true; wVid.playsInline = true; wVid.setAttribute('aria-hidden', 'true');
+wVid.addEventListener('playing', () => wVid.classList.add('on'));
+wVid.addEventListener('ended', () => wVid.classList.remove('on'));
+let wClip = -1, wTimer = 0, wSeen = false;
+new IntersectionObserver(([e]) => { wSeen = e.isIntersecting; if (!wSeen) setClip(-1); }).observe($('#worksStage'));
+function setClip(i: number) {
+  if (reduce || i === wClip) return;
+  wClip = i; clearTimeout(wTimer); wVid.pause(); wVid.classList.remove('on');
+  const slug = D.works[i]?.href?.split('/').pop();
+  if (!slug) return;
+  wTimer = window.setTimeout(() => { // espera a que el tambor se detenga para no descargar los que solo pasan
+    wCards[i].append(wVid); wVid.src = `/videos/${slug}-sm.mp4`; wVid.play().catch(() => { /* queda la imagen fija */ });
+  }, 350);
+}
 function updateWK(p: number, now: number) {
   const t = ease(clamp(p / .22)), sp = clamp((p - .22) / .78);
   const pos = clamp(sp * (NW - 1) + wDrag, 0, NW - 1);
@@ -302,6 +318,7 @@ function updateWK(p: number, now: number) {
   wCenter.style.opacity = String(1 - clamp(t * 2.5));
   const ai = Math.round(pos);
   wLabel.style.opacity = String(clamp((t - .5) * 2));
+  setClip(wSeen && t > .95 ? ai : -1);
   if (ai !== wActive) {
     wActive = ai; const it = D.works[ai];
     wLabel.textContent = it.title + (it.href ? ' ↗' : '');

@@ -122,6 +122,8 @@ src/
     └── global.css         Estilos ECHO + Tailwind
 
 public/images/             Capturas en WebP (proyectos, certificados, portadas)
+public/videos/             Clips de cada proyecto: {slug}.mp4, {slug}-sm.mp4 (portada) y póster
+scripts/clips/             Guiones y generador de los clips
 portfolio-echo-kit/        Kit original de referencia (brief, scrum y demo vanilla)
 .claude/skills/            Skill que guía la edición del contenido
 AGENTS.md                  Reglas para los agentes que trabajan en el repo
@@ -147,6 +149,7 @@ npm run dev       # servidor de desarrollo en http://localhost:4321
 npm run check     # verificación de tipos y plantillas
 npm run build     # check + build estático en dist/
 npm run preview   # sirve dist/ localmente
+npm run clips     # regenera los clips de public/videos (requiere Chrome y ffmpeg)
 ```
 
 <details>

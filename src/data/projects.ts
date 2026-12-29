@@ -17,6 +17,8 @@ type Project = {
     alt: string;
   };
   gallery?: (string | Shot)[];
+  // Descripción del clip /videos/{slug}.mp4 (se genera con `npm run clips`).
+  clip: string;
   // Versión anterior del mismo sistema: la página muestra la actual y un botón para ver esta.
   previous?: {
     label: string;
@@ -29,6 +31,7 @@ type Project = {
 export const projects: Project[] = [
   {
     slug: 'plataforma-ia-unificada',
+    clip: 'Recorrido por JusticIA: consulta al asistente, respuesta, centro de agentes y centro de comando.',
     title: 'Plataforma IA JusticIA',
     category: 'Desarrollo web + IA',
     kind: 'web',
@@ -54,24 +57,12 @@ export const projects: Project[] = [
       { src: '/images/projects/JUSTICIA/08-transcriptor.webp', caption: 'Transcriptor: audios ordenados por juicio' },
       { src: '/images/projects/JUSTICIA/09-acta-transcripciones.webp', caption: 'Acta de audiencia preparada desde transcripciones' },
       { src: '/images/projects/JUSTICIA/10-redactor-sentencias.webp', caption: 'Redactor de sentencias con revisión humana obligatoria' },
-      { src: '/images/projects/JUSTICIA/11-validador-informe.webp', caption: 'Validador de uso de IA: informe técnico con hallazgos y límites' },
-      '/images/projects/PLATAFORMA%20IA/Captura%20desde%202026-07-28%2020-59-28.webp',
-      '/images/projects/PLATAFORMA%20IA/Captura%20desde%202026-07-28%2020-59-52.webp',
-      '/images/projects/PLATAFORMA%20IA/Captura%20desde%202026-07-28%2020-59-54.webp',
-      '/images/projects/PLATAFORMA%20IA/Captura%20desde%202026-07-28%2020-59-57.webp',
-      '/images/projects/PLATAFORMA%20IA/Captura%20desde%202026-07-28%2021-00-10.webp',
-      '/images/projects/PLATAFORMA%20IA/Captura%20desde%202026-07-28%2021-00-21.webp',
-      '/images/projects/PLATAFORMA%20IA/Captura%20desde%202026-07-28%2021-00-28.webp',
-      '/images/projects/PLATAFORMA%20IA/Captura%20desde%202026-07-28%2021-00-39.webp',
-      '/images/projects/PLATAFORMA%20IA/Captura%20desde%202026-07-28%2021-00-44.webp',
-      '/images/projects/PLATAFORMA%20IA/Captura%20desde%202026-07-28%2021-00-48.webp',
-      '/images/projects/PLATAFORMA%20IA/Captura%20desde%202026-07-28%2021-01-28.webp',
-      '/images/projects/PLATAFORMA%20IA/Captura%20desde%202026-07-28%2021-01-37.webp',
-      '/images/projects/PLATAFORMA%20IA/Captura%20desde%202026-07-28%2021-02-00.webp'
+      { src: '/images/projects/JUSTICIA/11-validador-informe.webp', caption: 'Validador de uso de IA: informe técnico con hallazgos y límites' }
     ]
   },
   {
     slug: 'anonimizador',
+    clip: 'Recorrido por el Anonimizador: carga, modo de análisis, entidades detectadas y texto anonimizado sobre un documento ficticio.',
     title: 'Anonimizador',
     category: 'Desarrollo web + IA',
     kind: 'web',
@@ -97,6 +88,7 @@ export const projects: Project[] = [
   },
   {
     slug: '4totop',
+    clip: 'Recorrido por 4toTOP: agenda de audiencias, ficha de una causa ficticia y corte de un audio marcando la onda.',
     title: '4toTOP',
     category: 'Desarrollo web',
     kind: 'web',
@@ -154,6 +146,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'chatbot-unijud',
+    clip: 'Recorrido por Chatbot UNIJUD: pregunta, respuesta con fuentes consultadas y modo de conversación por voz.',
     title: 'Chatbot UNIJUD',
     category: 'Desarrollo web + RAG',
     kind: 'web',
@@ -169,12 +162,14 @@ export const projects: Project[] = [
       alt: 'Vista principal del asistente documental Chatbot UNIJUD.'
     },
     gallery: [
+      '/images/projects/CHATBOT%20RAG/1.webp',
       '/images/projects/CHATBOT%20RAG/Captura-desde-2026-07-28-21-14-20.webp',
       '/images/projects/CHATBOT%20RAG/Captura-desde-2026-07-28-21-15-12.webp'
     ]
   },
   {
     slug: 'crm-whatsapp',
+    clip: 'Recorrido por el CRM: bandeja, conversación de prueba respondida por la IA y catálogo con existencias.',
     title: 'CRM comercial para WhatsApp',
     category: 'Desarrollo web + IA',
     kind: 'web',
@@ -203,6 +198,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'legal-chile-gemma',
+    clip: 'Esquema animado del proyecto: fuentes legales, dataset, entrenamiento del adaptador LoRA/QLoRA y evaluación frente al modelo base.',
     title: 'Legal Chile Gemma Fine-tune',
     category: 'Modelo fine-tuneado',
     kind: 'model',
@@ -216,6 +212,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'proviemplea',
+    clip: 'Recorrido por ProviEmplea: portada, vitrina de talentos, CV protegido, contacto intermediado y panel de administración.',
     title: 'ProviEmplea 2026',
     category: 'Proyecto académico · Full stack',
     kind: 'web',
@@ -248,6 +245,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'ventasfix',
+    clip: 'Recorrido por VentasFix: tienda, catálogo, carrito, checkout demostrativo y backoffice.',
     title: 'VentasFix',
     category: 'Proyecto académico · Full stack',
     kind: 'web',
@@ -280,3 +278,19 @@ export const projects: Project[] = [
     ]
   }
 ];
+
+/* Capas de la arquitectura, en el orden en que las recorre una solicitud. */
+const layerOf: [string, string[]][] = [
+  ['Interfaz', ['React', 'Vue 3', 'TypeScript', 'Inertia', 'Livewire', 'Volt', 'Tailwind CSS', 'Bootstrap', 'DataTables', 'TanStack Query', 'Zustand']],
+  ['Aplicación y servicios', ['Laravel', 'PHP', 'FastAPI', 'Python', 'Celery', 'Sanctum', 'Swagger/OpenAPI', 'WhatsApp Cloud API']],
+  ['Modelos e IA', ['LangChain', 'LangGraph', 'Ollama', 'Gemma', 'Gemma 4', 'NER', 'STT', 'Faster-Whisper', 'IA en la nube']],
+  ['Entrenamiento', ['LoRA', 'QLoRA', 'Transformers', 'PEFT', 'TRL', 'BitsAndBytes']],
+  ['Datos', ['PostgreSQL', 'pgvector', 'MySQL', 'Redis', 'SQLAlchemy']],
+  ['Entorno y pruebas', ['Docker', 'Vite', 'Pest']]
+];
+
+export function layersOf(technologies: string[]) {
+  const missing = technologies.filter((t) => !layerOf.some(([, list]) => list.includes(t)));
+  if (missing.length) throw new Error(`Tecnologías sin capa en layerOf: ${missing.join(', ')}`);
+  return layerOf.map(([name, list]) => ({ name, items: list.filter((t) => technologies.includes(t)) })).filter((l) => l.items.length);
+}
