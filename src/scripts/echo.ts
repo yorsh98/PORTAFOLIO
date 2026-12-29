@@ -73,10 +73,10 @@ function makeTexture(item: Item, seed: number, onready: () => void): Texture {
 const NF = D.featured.length, NW = D.works.length;
 const panelEls = $$('.panel', $('#expTrack')), titleEls = $$('.ttl', $('#expTrack')), NP = panelEls.length;
 function setHeights() {
-  $('#home').style.height = '580vh'; // .anchor-about en global.css depende de este valor
+  $('#home').style.height = '430vh'; // .anchor-about en global.css depende de este valor
   $('#experience').style.height = (NP * 85 + 100) + 'vh';
-  $('#projects').style.height = (NF * 70 + 100) + 'vh';
-  $('#works').style.height = (NW * 70 + 160) + 'vh';
+  $('#projects').style.height = (NF * 60 + 100) + 'vh';
+  $('#works').style.height = (NW * 48 + 130) + 'vh';
   setCredHeight();
 }
 /* ---------- Módulo 5 (E05): galería horizontal fijada + curva 3D (Cursos y diplomados) ---------- */
@@ -89,7 +89,7 @@ function setCredHeight() {
   crPin.classList.toggle('native', crNative);
   crTrack.style.transform = ''; crCards.forEach(c => { c.style.transform = ''; c.style.opacity = ''; });
   crTravel = crNative ? 0 : Math.max(0, crTrack.scrollWidth - innerWidth);
-  crPin.style.height = crNative || NC < 2 ? '' : `calc(100vh + ${crTravel}px)`;
+  crPin.style.height = crNative || NC < 2 ? '' : `calc(100vh + ${crTravel * .6}px)`;
 }
 function crSetIdx(i: number) {
   if (i === crActive) return; crActive = i;
@@ -148,7 +148,7 @@ const haCard = $('#haCard'), heroLayer = $('#heroLayer'), aboutContent = $('#abo
 const haBeam = $('#haBeam'), haWipe = $('#haWipe'), aboutWords = $('#aboutWords'), wA = $('#wA'), wB = $('#wB'), heroTitle = $('.hero-title');
 let navOverride: 'light' | 'dark' | null = null;
 function updateHA(p: number) {
-  const s1 = ease(clamp(p / .28)), appear = clamp((p - .2) / .08), split = ease(clamp((p - .34) / .14)), grow = ease(clamp((p - .46) / .3)), cont = clamp((p - .76) / .1);
+  const s1 = ease(clamp(p / .28)), appear = clamp((p - .2) / .08), split = ease(clamp((p - .34) / .14)), grow = ease(clamp((p - .46) / .3)), cont = clamp((p - .68) / .1);
   const sc = p < .46 ? lerp(1, .3, s1) : lerp(.3, 1, grow);
   haCard.style.transform = `translateZ(0) scale(${sc})`;
   haCard.style.borderRadius = sc >= .999 ? '0' : `${(1 - sc) * 70 / sc}px`;
@@ -238,7 +238,7 @@ function setCaption(idx: number) {
 }
 function beltDraw(off: number) {
   const { w, h, dpr, ctx } = belt; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
-  const cardW = Math.min(w * (w < 700 ? .74 : .34), 540), cardH = cardW * .6, pitch = cardW * 1.12, R = w * .62, F = R * 1.15, cx = w / 2, cy = h / 2, st = 2.5;
+  const cardW = Math.min(w * (w < 700 ? .84 : .48), h * 1.5, 860), cardH = cardW * .6, pitch = cardW * 1.12, R = w * .62, F = R * 1.15, cx = w / 2, cy = h / 2, st = 2.5;
   belt.pitch = pitch;
   const X = (s: number): [number, number] => { const phi = s / R, f = F / (F + R * (1 - Math.cos(phi))); return [cx + R * Math.sin(phi) * f, f]; };
   for (let s = -w * .95; s < w * .95; s += st) {
@@ -310,7 +310,7 @@ function updateWK(p: number, now: number) {
     const a = (i / NW) * 360 - 90 + spin + sp * 40, ar = a * Math.PI / 180;
     const hx = Math.cos(ar) * rad * 1.15, hy = Math.sin(ar) * rad, hrz = wrap180(a + 90);
     const k = i - pos, ak = Math.abs(k);
-    const dy = k * cw * .72, drx = clamp(-k * 34, -75, 75), dz = -ak * cw * .5, ds = 1.5 - ak * .2, dop = clamp(1.15 - ak * .5, 0, 1);
+    const dy = k * cw * .92, drx = clamp(-k * 34, -75, 75), dz = -ak * cw * .5, ds = 1.95 - ak * .3, dop = clamp(1.15 - ak * .5, 0, 1);
     const o = lerp(1, dop, t);
     c.style.transform = `translate3d(${lerp(hx, 0, t)}px,${lerp(hy, dy, t)}px,${lerp(0, dz, t)}px) rotateZ(${lerp(hrz, 0, t)}deg) rotateX(${lerp(22, drx, t)}deg) scale(${lerp(.86, Math.max(ds, .3), t)})`;
     c.style.opacity = String(o); c.style.zIndex = String(Math.round(100 - ak * 10)); c.style.pointerEvents = o < .2 ? 'none' : 'auto';

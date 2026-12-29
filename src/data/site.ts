@@ -37,8 +37,7 @@ export const site = {
     line1: 'JORGE',
     line2: 'TRONCOSO',
     tagline: 'Construyo software que conecta datos, procesos e inteligencia artificial local y en la nube.',
-    est: 'DESARROLLO WEB · IA LOCAL Y EN LA NUBE · RAG',
-    side: ['LARAVEL + REACT/VUE', 'FASTAPI + CELERY', 'OLLAMA + LANGGRAPH'],
+    est: 'Desarrollo web, IA local y en la nube, RAG',
     // Diagrama animado bajo el título: los nodos orbitan el núcleo; al pasar el mouse se detiene y muestra el detalle.
     core: {
       kicker: 'LOCAL + CLOUD AI',
@@ -59,7 +58,6 @@ export const site = {
   // Presentación breve dentro del hero (qué hago). La historia personal va en "about", al final.
   intro: {
     words: ['QUÉ', 'HAGO'],
-    kicker: 'Tecnología que resuelve, automatiza y sostiene la operación',
     headline: 'Software web e IA para la operación diaria',
     intro: 'Desarrollo aplicaciones web, servicios de IA y automatizaciones para la gestión documental: modelos locales cuando los datos deben quedarse en el entorno administrado y modelos en la nube cuando se necesita más capacidad.',
     facts: ['TI desde 2019', 'Santiago, Chile', 'Diplomado en IA · INACAP', 'Desarrollo para un tribunal oral en lo penal'],
@@ -75,7 +73,7 @@ export const site = {
     eyebrow: 'SOBRE MÍ',
     title: ['DEL INCIDENTE', 'A LA SOLUCIÓN'],
     text: 'Soy Jorge Troncoso. Empecé en 2019 dando soporte TI en tribunales —equipos, redes, servidores y salas de audiencia— y hoy desarrollo plataformas web, servicios de IA y automatizaciones para la gestión documental.',
-    // Foto opcional (WebP/AVIF en /public/images/profile). null → se muestra el monograma.
+    // Foto opcional (WebP/AVIF en /public/images/profile). null → no se muestra.
     photo: null as string | null,
     path: [
       { k: '2019', v: 'Soporte TI en CAPJ y TOP San Bernardo' },
@@ -115,34 +113,32 @@ export const site = {
   },
 
   featured: {
-    eyebrow: 'PROYECTOS DESTACADOS',
-    category: 'CASOS DE TRABAJO',
+    title: 'Proyectos destacados',
     items: [
       { title: 'Plataforma IA JusticIA', sub: 'Agentes especializados · Laravel, FastAPI, Ollama', image: '/images/echo/plataforma-ia-chat.webp', href: caseUrl('plataforma-ia-unificada') },
       { title: '4toTOP', sub: 'Gestión operativa · Laravel, Livewire', image: '/images/echo/4totop-v2.webp', href: caseUrl('4totop') },
       { title: 'Chatbot UNIJUD', sub: 'RAG documental · Vue 3, FastAPI, LangGraph', image: '/images/echo/chatbot-unijud.webp', href: caseUrl('chatbot-unijud') },
       { title: 'CRM para WhatsApp', sub: 'Atención comercial · Laravel, React, FastAPI', image: '/images/echo/crm-whatsapp.webp', href: caseUrl('crm-whatsapp') },
-      { title: 'Legal Chile Gemma', sub: 'Fine-tuning legal · LoRA / QLoRA', image: null, href: caseUrl('legal-chile-gemma') }
+      { title: 'Legal Chile Gemma', sub: 'Fine-tuning legal · LoRA / QLoRA', image: '/videos/legal-chile-gemma.webp', href: caseUrl('legal-chile-gemma') }
     ] satisfies FeaturedItem[]
   },
 
   works: {
     center: "OBRAS '26",
-    hint: 'SCROLL O ARRASTRA EL TAMBOR',
+    hint: 'Baja o arrastra para ver los 8 proyectos',
     items: [
       { title: 'Plataforma IA JusticIA', image: '/images/echo/plataforma-ia-chat.webp', href: caseUrl('plataforma-ia-unificada') },
       { title: '4toTOP', image: '/images/echo/4totop-v2.webp', href: caseUrl('4totop') },
       { title: 'Chatbot UNIJUD', image: '/images/echo/chatbot-unijud.webp', href: caseUrl('chatbot-unijud') },
       { title: 'Anonimizador', image: '/images/echo/anonimizador.webp', href: caseUrl('anonimizador') },
       { title: 'CRM WhatsApp', image: '/images/echo/crm-whatsapp.webp', href: caseUrl('crm-whatsapp') },
-      { title: 'Legal Chile Gemma', image: null, href: caseUrl('legal-chile-gemma') },
+      { title: 'Legal Chile Gemma', image: '/videos/legal-chile-gemma.webp', href: caseUrl('legal-chile-gemma') },
       { title: 'ProviEmplea 2026', image: '/images/echo/proviemplea.webp', href: caseUrl('proviemplea') },
       { title: 'VentasFix', image: '/images/echo/ventasfix.webp', href: caseUrl('ventasfix') }
     ] satisfies WorkItem[]
   },
 
   stack: {
-    eyebrow: 'STACK TÉCNICO',
     title: 'HERRAMIENTAS CONECTADAS',
     text: 'Para construir productos web, servicios, datos e inteligencia artificial local y en la nube.'
   },
@@ -152,7 +148,7 @@ export const site = {
     title: ['IA LOCAL', 'Y EN LA NUBE'],
     text: 'Una plataforma propia para ejecutar modelos, agentes, recuperación documental y servicios con aceleración GPU, que también se conecta con modelos en la nube cuando el caso lo requiere.',
     models: {
-      label: 'TIPOS DE MODELOS',
+      label: 'Tipos de modelos con los que trabajo',
       items: [
         { k: 'LLM', name: 'Modelos de lenguaje grandes', v: 'Chatbots, RAG y agentes con Gemma, Qwen y Llama, ejecutados en local o en la nube.' },
         { k: 'SLM', name: 'Modelos de lenguaje pequeños', v: 'Modelos livianos para tareas acotadas, con baja latencia y menor consumo de GPU.' },
@@ -206,7 +202,6 @@ export const site = {
   },
 
   credentials: {
-    eyebrow: 'FORMACIÓN CONTINUA',
     title: 'CURSOS Y DIPLOMADOS',
     text: 'Diplomado en Inteligencia Artificial aplicada a negocios, Transformación Digital con IA y Automatización, y formación complementaria en datos, Machine Learning y desarrollo asistido por IA. Selecciona un curso para ver su certificado.',
     ongoing: [{ title: 'Diplomado en Ethical Hacking / Pentesting', org: 'INACAP' }],

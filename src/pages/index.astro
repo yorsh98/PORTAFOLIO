@@ -61,16 +61,15 @@ const serviceWords = words([services.title]), stackWords = words([stack.title]);
                 </div>
               )}
             </figure>
-            <p class="hero-est mono">{hero.est}</p>
-            <div class="hero-side"><p>{hero.tagline}</p><ul>{hero.side.map((t) => <li>{t}</li>)}</ul></div>
+            <p class="hero-est">{hero.est}</p>
+            <div class="hero-side"><p>{hero.tagline}</p></div>
             <a class="hero-cue" href="#intro" data-go="intro" aria-label="Bajar a la presentación">↘</a>
           </div>
           <div class="about-layer" id="aboutLayer">
             <div class="beam" id="haBeam"></div><div class="figure"></div>
             <div class="about-content" id="aboutContent">
               <div class="ab-top">
-                <p class="ab-kicker">{intro.kicker}</p>
-                <ul class="ab-facts mono">{intro.facts.map((f) => <li>{f}</li>)}</ul>
+                <ul class="ab-facts">{intro.facts.map((f) => <li>{f}</li>)}</ul>
               </div>
               <div class="ab-mark" aria-hidden="true"><span>{site.brand.logo}</span></div>
               <div class="ab-bottom">
@@ -92,10 +91,9 @@ const serviceWords = words([services.title]), stackWords = words([stack.title]);
     <!-- 2 · PROYECTOS DESTACADOS -->
     <section class="pin feat" id="projects" data-nav-theme="light" aria-labelledby="feat-title">
       <div class="stage">
-        <h2 class="eyebrow mono" id="feat-title">{featured.eyebrow}</h2>
+        <h2 class="feat-title" id="feat-title">{featured.title}</h2>
         <canvas id="beltCanvas" aria-hidden="true"></canvas>
         <div class="cap" id="cap" aria-live="polite"><b id="capTitle"></b><span id="capSub"></span><small id="capIdx"></small><a id="capLink" class="cap-link" href="#" hidden>Ver caso de estudio ↗</a></div>
-        <div class="cat">{featured.category}</div>
         <ul class="sr-only">{featured.items.map((it) => <li>{it.href ? <a href={it.href}>{it.title}: {it.sub}</a> : `${it.title}: ${it.sub}`}</li>)}</ul>
       </div>
     </section>
@@ -107,7 +105,7 @@ const serviceWords = words([services.title]), stackWords = words([stack.title]);
         <div class="works-center" id="worksCenter">{works.center}</div>
         <a class="works-label" id="worksLabel"></a>
         <ul class="works-index" id="worksIndex">{works.items.map((it, i) => <li><button type="button" data-i={i}>{it.title}</button></li>)}</ul>
-        <div class="works-hint mono">{works.hint}</div>
+        <div class="works-hint">{works.hint}</div>
       </div>
     </section>
 
@@ -120,7 +118,7 @@ const serviceWords = words([services.title]), stackWords = words([stack.title]);
       <div class="acc">
         {services.items.map((s, i) => (
           <div class:list={['acc-item', { open: i === 0 }]} data-reveal="side" style={`--delay:${i * 80}ms`}>
-            <button type="button" class="acc-head" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`acc-${i}`}><span class="n">{i + 1}</span><span>{s.title}</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" set:html={CHEV} /></button>
+            <button type="button" class="acc-head" aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`acc-${i}`}><span>{s.title}</span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true" set:html={CHEV} /></button>
             <div class="acc-body" id={`acc-${i}`}><div><div class="in">{s.text}<div class="row"><span>{s.deliverables}</span><a href="#contact" data-go="contact">{s.cta} ↗</a></div></div></div></div>
           </div>
         ))}
@@ -132,13 +130,12 @@ const serviceWords = words([services.title]), stackWords = words([stack.title]);
     <!-- 5 · STACK -->
     <section class="stack" id="stack" data-nav-theme="dark" aria-labelledby="stack-title">
       <div class="sec-line"></div>
-      <p class="eyebrow-s mono" data-reveal>{stack.eyebrow}</p>
       <h2 class="big-title split" id="stack-title" data-reveal="split" data-drift="1" aria-label={stack.title}>{stackWords.map((ws) => <span class="ln" aria-hidden="true">{ws.map((w) => <><span class="w"><span style={`--i:${w.i}`}>{w.t}</span></span>{' '}</>)}</span>)}</h2>
       <p class="sec-text" data-reveal>{stack.text}</p>
       <div class="tech-groups">
         {techGroups.map((g, gi) => (
           <div class="tech-row" data-reveal style={`--delay:${gi * 80}ms`}>
-            <h3 class="mono">{String(gi + 1).padStart(2, '0')} · {g.label}</h3>
+            <h3>{g.label}</h3>
             <ul>{g.items.map((t, ti) => <li style={`--i:${ti}`}>{t.icon ? <svg viewBox="0 0 24 24" aria-hidden="true" set:html={t.icon} /> : <b aria-hidden="true">{t.name.slice(0, 2)}</b>}<span>{t.name}</span></li>)}</ul>
           </div>
         ))}
@@ -152,28 +149,24 @@ const serviceWords = words([services.title]), stackWords = words([stack.title]);
       <p class="sec-text" data-reveal>{localAi.text}</p>
       <HomelabRig />
       <div class="models">
-        <p class="eyebrow-s mono" data-reveal>{localAi.models.label}</p>
+        <h3 class="sub-title" data-reveal>{localAi.models.label}</h3>
         <ul>{localAi.models.items.map((m) => <li data-reveal="seq"><b>{m.k}</b><span>{m.name}</span><p>{m.v}</p></li>)}</ul>
       </div>
-      <ol class="layers">
-        {localAi.layers.map((l, i) => (
-          <li data-reveal="seq">
-            <span class="n mono">{String(i + 1).padStart(2, '0')}</span>
-            <p class="mono lbl">{l.label}</p>
-            <h3>{l.title}</h3>
+      <ol class="layers" data-reveal aria-label="Capas de la plataforma, de la base a los servicios">
+        {localAi.layers.map((l) => (
+          <li>
+            <p class="lbl">{l.label}</p>
+            <div><h3>{l.title}</h3><p class="tags">{l.tags.join(' · ')}</p></div>
             <p>{l.text}</p>
-            <div class="tags">{l.tags.map((t) => <span>{t}</span>)}</div>
           </li>
         ))}
-        <li class="hybrid" data-reveal="seq">
-          <span class="n mono">07</span>
-          <p class="mono lbl">{localAi.hybrid.label}</p>
-          <h3>{localAi.hybrid.title}</h3>
-          <div class="hybrid-flow" aria-hidden="true"><span>IA local</span><i></i><b>APIs</b><i></i><span>IA en la nube</span></div>
-          <p>{localAi.hybrid.text}</p>
-          <div class="tags">{localAi.hybrid.tags.map((t) => <span>{t}</span>)}</div>
-        </li>
       </ol>
+      <div class="hybrid" data-reveal>
+        <h3 class="sub-title">{localAi.hybrid.title}</h3>
+        <div class="hybrid-flow" aria-hidden="true"><span>IA local</span><i></i><b>APIs</b><i></i><span>IA en la nube</span></div>
+        <p>{localAi.hybrid.text}</p>
+        <p class="tags">{localAi.hybrid.tags.join(' · ')}</p>
+      </div>
     </section>
 
     <!-- 6 · EXPERIENCIA (termina con un barrido claro hacia Formación) -->
@@ -200,10 +193,9 @@ const serviceWords = words([services.title]), stackWords = words([stack.title]);
 
     <!-- 6b · FORMACIÓN: cursos y diplomados -->
     <section class="creds" id="credentials" data-nav-theme="light" aria-labelledby="cred-title">
-      <p class="eyebrow-s mono" data-reveal>{credentials.eyebrow}</p>
       <h2 class="big-title split" id="cred-title" data-reveal="split" aria-label={credentials.title}>{credWords.map((ws) => <span class="ln" aria-hidden="true">{ws.map((w) => <><span class="w"><span style={`--i:${w.i}`}>{w.t}</span></span>{' '}</>)}</span>)}</h2>
       <p class="sec-text" data-reveal>{credentials.text}</p>
-      <ul class="cred-ongoing" data-reveal>{credentials.ongoing.map((o) => <li><span class="mono">En curso</span><b>{o.title}</b><small class="mono">{o.org}</small></li>)}</ul>
+      <ul class="cred-ongoing" data-reveal>{credentials.ongoing.map((o) => <li><span>En curso</span><b>{o.title}</b><small>{o.org}</small></li>)}</ul>
       <!-- E05 · scroll horizontal fijado + carrusel curvo 3D: el scroll vertical recorre los certificados -->
       <div class="cred-pin" id="credPin">
         <div class="stage cred-stage" id="credStage">
@@ -215,9 +207,9 @@ const serviceWords = words([services.title]), stackWords = words([stack.title]);
                     <img src={c.image} alt="" loading="lazy" decoding="async" width="640" height="420" />
                   </button>
                   <div class="cred-meta">
-                    <small class="mono">{String(i + 1).padStart(2, '0')} · {c.kind} · {c.org}</small>
+                    <small>{c.kind} · {c.org}</small>
                     <h3>{c.title}</h3>
-                    {c.verify && <a class="cred-verify mono" href={c.verify} target="_blank" rel="noopener noreferrer">Verificar credencial ↗</a>}
+                    {c.verify && <a class="cred-verify" href={c.verify} target="_blank" rel="noopener noreferrer">Verificar credencial ↗</a>}
                   </div>
                 </div>
               </li>
@@ -235,7 +227,6 @@ const serviceWords = words([services.title]), stackWords = words([stack.title]);
     <!-- 7 · SOBRE MÍ -->
     <section class="about-s" id="about" data-nav-theme="dark" aria-labelledby="about-title">
       <div class="sec-line"></div>
-      <div class="as-mark" aria-hidden="true"><span>{site.brand.logo}</span></div>
       <div class="as-head">
         <p class="eyebrow-s mono" data-reveal>{about.eyebrow}</p>
         <!-- E09 · blur-to-sharp + tracking ligado al scroll, a la entrada y a la salida -->
@@ -250,7 +241,7 @@ const serviceWords = words([services.title]), stackWords = words([stack.title]);
           <ol class="as-path" data-reveal="path">{about.path.map((m, i) => <li style={`--i:${i}`}><b class="mono">{m.k}</b><span>{m.v}</span></li>)}</ol>
           <div class="ab-cta" data-reveal>{about.ctas.map((c) => <a class:list={['btn', { primary: c.primary }]} href={`#${c.go}`} data-go={c.go}>{c.label}</a>)}</div>
         </div>
-        <ul class="as-cols">{about.cols.map((c) => <li data-reveal="seq"><b class="mono">{c.k}</b><p>{c.v}</p></li>)}</ul>
+        <ul class="as-cols">{about.cols.map((c) => <li data-reveal="seq"><b>{c.k}</b><p>{c.v}</p></li>)}</ul>
       </div>
     </section>
 
