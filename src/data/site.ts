@@ -173,21 +173,27 @@ export const site = {
       text: 'Lo armé, lo configuré y lo opero yo. Es mi laboratorio: dos GPU NVIDIA donde corren los modelos, los agentes y los servicios con los que pruebo cada idea antes de llevarla a producción.',
       alt: 'Modelo 3D de un gabinete con panel de vidrio y dos tarjetas gráficas NVIDIA en su interior, junto a la placa madre, CPU, memoria, almacenamiento y fuente de poder.',
       parts: [
-        { anchor: 'gpu0', angle: -78, title: 'GPU 0 · NVIDIA', text: 'Inferencia de LLMs y modelos cuantizados con llama.cpp y vLLM.' },
-        { anchor: 'gpu1', angle: -102, title: 'GPU 1 · NVIDIA', text: 'Modelos de apoyo en paralelo: voz a texto (STT), reranker, embeddings, NER y LLM pequeños.' },
-        { anchor: 'cpu', angle: -60, title: 'CPU y memoria', text: 'Orquestación, workers y servicios en contenedores con Docker Compose.' },
-        { anchor: 'nvme', angle: -88, title: 'Almacenamiento NVMe', text: 'Pesos de modelos, datasets y bases vectoriales con pgvector.' },
-        { anchor: 'board', angle: -120, title: 'Ubuntu · CUDA · Container Toolkit', text: 'Cada servicio aislado en su contenedor con acceso directo a las GPU.' },
-        { anchor: 'psu', angle: -30, title: 'Fuente y refrigeración', text: 'Energía y flujo de aire para sostener ambas GPU con carga continua.' }
+        { anchor: 'gpu0', tag: 'GPU 0', angle: -66, title: 'GPU 0 · NVIDIA', text: 'Inferencia de LLMs y modelos cuantizados con llama.cpp y vLLM.' },
+        { anchor: 'gpu1', tag: 'GPU 1', angle: -78, title: 'GPU 1 · NVIDIA', text: 'Modelos de apoyo en paralelo: voz a texto (STT), reranker, embeddings, NER y LLM pequeños.' },
+        { anchor: 'cpu', tag: 'CPU', angle: -58, title: 'CPU y memoria', text: 'Orquestación, workers y servicios en contenedores con Docker Compose.' },
+        { anchor: 'nvme', tag: 'NVMe', angle: -104, title: 'Almacenamiento NVMe', text: 'Pesos de modelos, datasets y bases vectoriales con pgvector.' },
+        { anchor: 'board', tag: 'Ubuntu', angle: -54, title: 'Ubuntu · CUDA · Container Toolkit', text: 'Cada servicio aislado en su contenedor con acceso directo a las GPU.' },
+        { anchor: 'psu', tag: 'Fuente', angle: -92, title: 'Fuente y refrigeración', text: 'Energía y flujo de aire para sostener ambas GPU con carga continua.' }
       ],
       app: {
-        eyebrow: 'DESARROLLO PROPIO',
         title: 'Panel de control del servidor',
         text: 'Una aplicación hecha completamente por mí para operar el servidor desde el navegador: muestra en vivo lo que pasa con la inferencia, qué modelos están cargados en cada GPU y permite ajustar su configuración sin tocar la terminal.',
         features: ['Inferencia en tiempo real por GPU', 'Modelos cargados y disponibles para su uso', 'Configuración de cada modelo desde la interfaz'],
-        tags: ['llama.cpp', 'vLLM', 'CUDA', 'Docker', 'FastAPI']
+        tags: ['llama.cpp', 'vLLM', 'CUDA', 'Docker', 'FastAPI'],
+        alloc: {
+          label: 'Cómo se reparten los modelos entre las dos GPU',
+          gpus: [
+            { name: 'GPU 0', loads: ['LLM con llama.cpp', 'LLM con vLLM', 'Modelos cuantizados'] },
+            { name: 'GPU 1', loads: ['Voz a texto', 'Reranker', 'Embeddings', 'NER', 'LLM pequeños'] }
+          ]
+        }
       },
-      note: 'CONFIGURACIÓN DEL HOMELAB A NOVIEMBRE DE 2026 · SIN DATOS DE RED NI DIRECCIONES PUBLICADAS'
+      note: 'Configuración a noviembre de 2026. El modelo 3D es una ilustración; no se publican datos de red ni direcciones.'
     },
     layers: [
       { label: 'Plataforma base', title: 'Ubuntu 26.04 LTS', text: 'Sistema anfitrión para servicios, almacenamiento, red local y administración del entorno.', tags: ['Linux', 'Docker Compose'] },
